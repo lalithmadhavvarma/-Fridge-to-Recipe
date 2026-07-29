@@ -1,0 +1,633 @@
+/* src/App.css
+ * ─────────────────────────────────────────────
+ * Design system for Fridge-to-Recipe
+ * Palette: warm food-inspired greens + creamy white
+ * Mobile-first, no horizontal scroll, touch targets ≥ 44px
+ * ─────────────────────────────────────────────
+ */
+
+/* ─── Variables ─────────────────────────────── */
+:root {
+  --green-dark:  #1b4332;
+  --green-mid:   #2d6a4f;
+  --green-light: #52b788;
+  --green-pale:  #d8f3dc;
+  --green-glow:  #95d5b2;
+  --cream:       #fefdf8;
+  --cream-dark:  #f4f1e8;
+  --text-dark:   #1a1a1a;
+  --text-mid:    #4a4a4a;
+  --text-light:  #7a7a7a;
+  --red:         #e63946;
+  --red-light:   #fde8ea;
+  --shadow-sm:   0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md:   0 6px 24px rgba(0,0,0,0.12);
+  --radius:      14px;
+  --radius-sm:   8px;
+}
+
+/* ─── Reset ─────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ─── App shell ─────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ─── Header ────────────────────────────────── */
+.app-header {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+  color: #fff;
+  padding: 20px 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.header-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.app-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-tagline {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+/* ─── Main content area ─────────────────────── */
+.app-main {
+  flex: 1;
+  max-width: 700px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+
+/* ─── Ingredient Form ───────────────────────── */
+.ingredient-form {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-header h2 {
+  font-size: 1.4rem;
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.form-subtitle {
+  color: var(--text-mid);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+.ingredient-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #ddd;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 110px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  color: var(--text-dark);
+  background: var(--cream);
+}
+
+.ingredient-textarea:focus {
+  outline: none;
+  border-color: var(--green-light);
+  box-shadow: 0 0 0 3px rgba(82,183,136,0.2);
+}
+
+.ingredient-textarea.textarea-error {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(230,57,70,0.15);
+}
+
+.ingredient-textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.empty-error {
+  color: var(--red);
+  font-size: 0.9rem;
+  background: var(--red-light);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--red);
+}
+
+/* Quick-add chips */
+.chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 7px 13px;
+  border: 1.5px solid var(--green-light);
+  border-radius: 20px;
+  background: var(--green-pale);
+  color: var(--green-dark);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  min-height: 36px;
+  white-space: nowrap;
+}
+
+.chip:hover:not(:disabled) {
+  background: var(--green-glow);
+  transform: translateY(-1px);
+}
+
+.chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Submit button */
+.submit-btn {
+  padding: 15px;
+  background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px rgba(45,106,79,0.35);
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(45,106,79,0.45);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Inline spinner (inside button) */
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.form-hint {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  text-align: center;
+}
+
+/* ─── Loading card ──────────────────────────── */
+.loading-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 52px 32px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.loading-spinner-large {
+  width: 60px;
+  height: 60px;
+  border: 5px solid var(--green-pale);
+  border-top-color: var(--green-light);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.loading-text {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+.loading-subtext {
+  font-size: 0.88rem;
+  color: var(--text-light);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Error card ────────────────────────────── */
+.error-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  box-shadow: var(--shadow-md);
+  border-top: 4px solid var(--red);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.error-icon {
+  font-size: 2.5rem;
+}
+
+.error-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.error-message {
+  color: var(--text-mid);
+  font-size: 0.95rem;
+  max-width: 420px;
+  background: var(--red-light);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+}
+
+.retry-btn {
+  padding: 13px 28px;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  min-height: 48px;
+}
+
+.retry-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* ─── Recipe view ───────────────────────────── */
+.recipe-view {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.recipe-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--green-pale);
+}
+
+.recipe-emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.recipe-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  line-height: 1.3;
+}
+
+/* ─── Servings control ──────────────────────── */
+.servings-control {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--green-pale);
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+}
+
+.servings-label {
+  font-weight: 600;
+  color: var(--green-dark);
+  font-size: 0.95rem;
+}
+
+.servings-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.servings-btn {
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--green-mid);
+  background: #fff;
+  color: var(--green-dark);
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.servings-btn:hover:not(:disabled) {
+  background: var(--green-mid);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.servings-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.servings-count {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  min-width: 36px;
+  text-align: center;
+}
+
+.servings-reset {
+  background: none;
+  border: none;
+  color: var(--green-mid);
+  font-size: 0.82rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+/* ─── Section headings ──────────────────────── */
+.recipe-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--green-pale);
+}
+
+/* ─── Ingredient list ───────────────────────── */
+.ingredient-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ingredient-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  border: 1px solid #ece9df;
+  transition: background 0.15s;
+  flex-wrap: wrap;
+}
+
+.ingredient-item.ingredient-swapped {
+  background: var(--green-pale);
+  border-color: var(--green-glow);
+}
+
+.ingredient-bullet {
+  color: var(--green-light);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.ingredient-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ingredient-qty {
+  color: var(--green-dark);
+}
+
+.ingredient-name {
+  color: var(--text-dark);
+}
+
+.swap-btn {
+  padding: 5px 11px;
+  border: 1.5px solid var(--green-light);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--green-mid);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+  min-height: 32px;
+}
+
+.swap-btn.swap-active {
+  background: var(--green-mid);
+  color: #fff;
+  border-color: var(--green-mid);
+}
+
+.swap-btn:hover {
+  background: var(--green-glow);
+  color: var(--green-dark);
+}
+
+/* ─── Step checklist ────────────────────────── */
+.step-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.progress-bar-wrap {
+  height: 8px;
+  background: var(--green-pale);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-mid), var(--green-light));
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.progress-label {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  text-align: right;
+}
+
+.steps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  border: 1px solid #ece9df;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  user-select: none;
+}
+
+.step-item:hover {
+  background: var(--green-pale);
+  border-color: var(--green-glow);
+}
+
+.step-item.step-done {
+  background: var(--green-pale);
+  border-color: var(--green-light);
+}
+
+.step-item.step-done .step-text {
+  text-decoration: line-through;
+  color: var(--text-light);
+}
+
+.step-checkbox {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--green-light);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.step-item.step-done .step-checkbox {
+  background: var(--green-dark);
+}
+
+.step-text {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  line-height: 1.5;
+  transition: color 0.15s;
+}
+
+/* ─── Start over button ─────────────────────── */
+.start-over-btn {
+  padding: 13px 20px;
+  border: 2px solid var(--green-light);
+  background: transparent;
+  color: var(--green-mid);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  min-height: 48px;
+  align-self: center;
+}
+
+.start-over-btn:hover {
+  background: var(--green-pale);
+  color: var(--green-dark);
+}
+
+/* ─── Footer ─────────────────────────────────── */
+.app-footer {
+  background: var(--cream-dark);
+  text-align: center;
+  padding: 18px 20px;
+  color: var(--text-light);
+  font-size: 0.83rem;
+  border-top: 1px solid #e0ddd4;
+}
+
+/* ─── Mobile responsive ─────────────────────── */
+@media (max-width: 480px) {
+  .app-title { font-size: 1.3rem; }
+  .recipe-title { font-size: 1.2rem; }
+  .ingredient-form,
+  .recipe-view { padding: 20px 16px; }
+  .recipe-header { gap: 10px; }
+  .recipe-emoji { font-size: 1.7rem; }
+  .section-heading { font-size: 1rem; }
+  .submit-btn { font-size: 0.98rem; }
+  .servings-control { gap: 10px; padding: 12px 14px; }
+}

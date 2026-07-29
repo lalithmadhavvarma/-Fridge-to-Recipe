@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment variables — NEVER commit this, it contains your API key
+.env
+
+# Build output
+dist/
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+*.log
+
+# Temp test files
+test-api.js
+list-models.js
